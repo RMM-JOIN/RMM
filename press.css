@@ -91,7 +91,7 @@ h1 strong{color:var(--cyan);font-weight:760}
 .content h2{margin:20px 0 16px;font-size:clamp(34px,4.2vw,61px);line-height:.98;letter-spacing:-.065em;text-transform:uppercase}
 .content p,footer p{max-width:56ch;color:#abb6c3;font-size:clamp(14px,1.12vw,16px);line-height:1.75}
 .card-number{align-self:start;padding-top:7px;color:#718093;font-size:11px;letter-spacing:.12em}
-.card-number:before{content:"0"}
+.card-number:before{content:none}
 .blog-card:nth-of-type(n) .card-number{font-variant-numeric:tabular-nums}
 .blog-card.reveal,.section-intro.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
 .blog-card.is-visible,.section-intro.is-visible{opacity:1;transform:translateY(0)}
