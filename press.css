@@ -29,14 +29,14 @@ img{display:block;max-width:100%}
 .nav-links{list-style:none;gap:clamp(20px,3.5vw,52px);color:#b7c1ce;font-size:13px}
 .nav-links a{transition:color .2s ease}
 .nav-links a:hover,.footer-socials a:hover{color:var(--cyan)}
-.contact-btn,.hero-cta,.footer-buttons a{display:inline-flex;justify-content:center;align-items:center;gap:20px;border:1px solid transparent;border-radius:8px;font-size:13px;font-weight:700;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.contact-btn,.hero-cta,.footer-buttons a,.ott-promo-link{display:inline-flex;justify-content:center;align-items:center;gap:20px;border:1px solid transparent;border-radius:8px;font-size:13px;font-weight:700;transition:background .2s ease,border-color .2s ease,transform .2s ease}
 .contact-btn{padding:11px 17px;background:var(--paper);color:var(--night)}
 .contact-btn:hover{background:var(--cyan);transform:translateY(-2px)}
 .contact-btn span{font-size:17px}
 .hero{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:3vw;align-items:center;min-height:min(790px,calc(100svh - 70px));padding:74px 7vw 95px;overflow:hidden}
 .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--line) 18%,var(--line) 82%,transparent)}
 .hero-content{position:relative;z-index:2;padding:10px 0 25px}
-.hero-kicker,.section-index,.tag,.footer-eyebrow,.stage-topline,.stage-bottomline,.loader-caption{font-size:10px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+.hero-kicker,.section-index,.tag,.footer-eyebrow,.stage-topline,.stage-bottomline,.loader-caption,.ott-eyebrow{font-size:10px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
 .hero-kicker{gap:12px;color:#bec9d5}
 .kicker-signal{position:relative;display:block;width:26px;height:22px;background:linear-gradient(90deg,var(--cyan),var(--blue));clip-path:polygon(0 44%,17% 44%,27% 10%,40% 80%,54% 25%,67% 71%,79% 39%,100% 39%,100% 55%,83% 55%,68% 90%,54% 48%,40% 100%,27% 45%,20% 59%,0 59%)}
 h1,h2,h3{font-weight:760;letter-spacing:-.078em;line-height:.94}
@@ -74,7 +74,14 @@ h1 strong{color:var(--cyan);font-weight:760}
 .strip{position:relative;z-index:1;overflow:hidden;padding:15px 0;border-block:1px solid rgba(213,228,245,.15);background:linear-gradient(100deg,rgba(102,245,226,.09),rgba(108,140,255,.08) 55%,rgba(192,154,255,.08));color:#e5edf7;white-space:nowrap}
 .strip div{width:max-content;padding-left:3vw;transform:translateX(var(--ticker-shift,0px));font-size:13px;font-weight:650;letter-spacing:.1em}
 .strip div::first-letter{color:var(--cyan)}
-.blog-section{position:relative;padding:125px 8vw 110px;counter-reset:item}
+.ott-promo{margin:64px 8vw 0;padding:clamp(28px,4.5vw,52px);display:flex;align-items:center;justify-content:space-between;gap:32px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:8px}
+.ott-promo-copy{max-width:680px}
+.ott-eyebrow{color:var(--cyan)}
+.ott-promo h2{font-size:clamp(32px,4.4vw,56px);line-height:.98;margin:14px 0}
+.ott-promo-copy>p:last-child{max-width:52ch;line-height:1.65;color:var(--muted);font-size:15px}
+.ott-promo-link{flex:none;padding:14px 22px;background:var(--cyan);color:var(--night)}
+.ott-promo-link:hover{background:var(--paper);transform:translateY(-2px)}
+.blog-section{position:relative;padding:95px 8vw 110px;counter-reset:item}
 .section-intro{display:grid;grid-template-columns:.7fr 1.15fr .85fr;gap:30px;align-items:end;margin:0 0 68px}
 .section-index{align-self:start;padding-top:13px;color:var(--cyan)}
 .section-intro h2{font-size:clamp(46px,6.2vw,88px);line-height:.94}
@@ -135,6 +142,7 @@ html.js-loading .site-loader:after{content:"";position:absolute;inset:0;z-index:
 h1{font-size:clamp(60px,8.5vw,88px)}
 .sound-stage{min-height:440px;padding:19px}
 .edition{right:5vw}
+.ott-promo{margin-inline:6vw}
 .blog-section,footer{padding-inline:6vw}
 .blog-card{grid-template-columns:minmax(220px,.85fr) minmax(0,1fr) 30px;gap:35px;min-height:360px}
 .section-intro{grid-template-columns:.45fr 1.1fr .8fr}
@@ -161,7 +169,10 @@ h1{margin:24px 0 17px;font-size:clamp(55px,12.4vw,85px)}
 .edition{right:5vw;bottom:22px;font-size:8px}
 .strip{padding:13px 0}
 .strip div{font-size:11px}
-.blog-section{padding:78px 5vw 65px}
+.ott-promo{margin:48px 5vw 0;padding:26px 22px;display:block}
+.ott-promo h2{font-size:clamp(28px,8vw,40px)}
+.ott-promo-link{margin-top:20px}
+.blog-section{padding:68px 5vw 65px}
 .section-intro{display:block;margin-bottom:40px}
 .section-index{display:block;margin-bottom:19px}
 .section-intro h2{font-size:clamp(48px,12vw,70px)}
