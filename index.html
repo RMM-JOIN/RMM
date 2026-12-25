@@ -27,6 +27,10 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI
 @media(prefers-reduced-motion:no-preference){.motion-ready .cinematic-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .85s cubic-bezier(.2,.75,.2,1);transition-delay:var(--enter-delay,0ms)}.motion-ready .cinematic-reveal.cinematic-visible{opacity:1;transform:translateY(0)}.motion-ready .cinematic-reveal.reveal.is-visible{animation:none}.hero-content>*{animation:heroArrival .8s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--hero-order,0)*85ms)}@keyframes heroArrival{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}.blog-card img{transition:transform .65s cubic-bezier(.2,.75,.2,1)}@media(hover:hover){.blog-card:hover img{transform:scale(1.035)}}}
 @media(max-width:600px){.sound-stage.video-stage,.blog-card,.ott-promo{border-radius:20px}.navbar{backdrop-filter:none}.hero h1{letter-spacing:-.065em}}
 @media(prefers-reduced-motion:reduce){.cinematic-reveal{opacity:1!important;transform:none!important;transition:none!important}}
+</style><style>
+.sound-stage.video-stage{aspect-ratio:16/9;width:100%;height:auto;min-height:0;align-self:center;border-radius:18px;background:#080808;box-shadow:0 16px 40px #0004}.hero-video{object-fit:contain;background:#080808}.video-toggle{display:grid;place-items:center;bottom:10px;right:10px;background:#111d;touch-action:manipulation}.video-toggle:focus-visible{outline:2px solid white;outline-offset:3px}.sound-on{display:none}.video-toggle[aria-pressed=true] .sound-on{display:block}.video-toggle[aria-pressed=true] .sound-off{display:none}
+@media(prefers-reduced-motion:no-preference){.motion-ready .cinematic-reveal{transform:translateY(18px) scale(.98);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.25,1)}.motion-ready .cinematic-visible{transform:none}.cinematic-visible .card-number{animation:badgePop .5s cubic-bezier(.2,1.4,.4,1) both .15s}.cinematic-visible .image-box img{animation:frameArrival .65s ease-out both}.cinematic-visible .section-index,.cinematic-visible .ott-eyebrow{animation:labelArrival .55s ease-out both}.cinematic-visible .content h2{animation:labelArrival .55s ease-out both .1s}@keyframes badgePop{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:none}}@keyframes frameArrival{from{transform:scale(1.045)}to{transform:scale(1)}}@keyframes labelArrival{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+@media(max-width:850px){.hero{gap:24px;padding-inline:clamp(16px,4vw,32px)}.sound-stage.video-stage{aspect-ratio:16/9;border-radius:16px}.blog-section,.ott-promo{width:calc(100% - 32px)}.blog-section{gap:16px;margin-block:52px}.content{padding:20px}.footer-content{min-width:0}.video-toggle{width:44px;height:44px}.hero h1{overflow-wrap:anywhere}}
 </style></head>
 <body>
 <div class="site-loader" role="status" aria-label="Loading R Music and Movies">
@@ -64,7 +68,7 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI
         <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-label="R Music and Movies creative video">
             <source src="https://res.cloudinary.com/ddcmbjnzh/video/upload/v1798182714/Video_Project_31_nzbuyd.mp4" type="video/mp4">
         </video>
-        <button class="video-toggle" type="button" aria-label="Pause video">Ⅱ</button>
+        <button class="video-toggle" type="button" aria-label="Unmute video" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-off" d="m16 9 6 6m0-6-6 6"/><path class="sound-on" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button>
     </div>
     <span class="edition">Independent minds. Unmistakable sound.</span>
 </section>
@@ -173,9 +177,6 @@ window.addEventListener('load', () => {
 (() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const loader = document.querySelector('.site-loader');
-    const stage = document.querySelector('.sound-stage');
-    const strip = document.querySelector('.strip div');
-    const cards = [...document.querySelectorAll('.blog-card')];
 
     const finishIntro = () => {
         document.documentElement.classList.remove('js-loading');
@@ -188,52 +189,10 @@ window.addEventListener('load', () => {
         window.setTimeout(finishIntro, 3500);
     }
 
-    if (!reduced.matches && 'IntersectionObserver' in window) {
-        const reveal = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {threshold:0.16});
-        cards.forEach(card => {
-            card.classList.add('reveal');
-            reveal.observe(card);
-        });
-        const intro = document.querySelector('.section-intro');
-        if (intro) {
-            intro.classList.add('reveal');
-            reveal.observe(intro);
-        }
-    } else {
-        cards.forEach(card => card.classList.add('is-visible'));
-        const intro = document.querySelector('.section-intro');
-        if (intro) intro.classList.add('is-visible');
-    }
 
-    let ticking = false;
-    const updateScrollMotion = () => {
-        const y = window.scrollY || 0;
-        
-        if (strip) strip.style.setProperty('--ticker-shift', -(y * 0.22) + 'px');
-        
-        ticking = false;
-    };
-    const onScroll = () => {
-        if (!ticking) {
-            ticking = true;
-            window.requestAnimationFrame(updateScrollMotion);
-        }
-    };
-    if (!reduced.matches) {
-        window.addEventListener('scroll', onScroll, {passive:true});
-        window.addEventListener('resize', onScroll);
-    }
-    updateScrollMotion();
 })();
 </script>
-<script>(()=>{const bar=document.createElement('div');bar.className='scroll-meter';bar.setAttribute('aria-hidden','true');document.body.append(bar);const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+Math.max(0,Math.min(1,max>0?scrollY/max:0))+')'};addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('neon-enter');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.film-card,.training-card,.audition-card,.teaser-card,.ott-promo').forEach(e=>io.observe(e))}document.querySelectorAll('img').forEach(img=>{const fallback=()=>{if(img.dataset.fallback)return;img.dataset.fallback='1';const label=(img.alt||'R Music & Movies').replace(/[<>&"']/g,'');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g"><stop stop-color="#112b35"/><stop offset="1" stop-color="#291d48"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><path d="M0 225H180l30-55 40 110 45-170 45 230 45-115h415" fill="none" stroke="#55f5e5" stroke-width="3" opacity=".5"/><text x="400" y="390" fill="#e1e8f5" font-size="23" text-anchor="middle" font-family="sans-serif">${label}</text></svg>`)};img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback()})})();</script><script>
-(()=>{const video=document.querySelector('.hero-video'),toggle=document.querySelector('.video-toggle'),reduce=matchMedia('(prefers-reduced-motion: reduce)');let manualPause=reduce.matches;const sync=()=>{toggle.textContent=video.paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',video.paused?'Play video':'Pause video')};if(manualPause){video.autoplay=false;video.pause()}video.addEventListener('play',sync);video.addEventListener('pause',sync);toggle.addEventListener('click',()=>{manualPause=!video.paused;if(manualPause)video.pause();else video.play().catch(sync)});sync();if('IntersectionObserver'in window){new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)video.pause();else if(!manualPause&&!document.hidden)video.play().catch(sync)})},{threshold:.1}).observe(video);document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();else if(!manualPause&&video.getBoundingClientRect().bottom>0&&video.getBoundingClientRect().top<innerHeight)video.play().catch(sync)});if(!reduce.matches){const targets=[...document.querySelectorAll('.ott-promo,.section-intro,.blog-card,.footer-left,.footer-right')];const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('cinematic-visible');io.unobserve(e.target)}}),{threshold:.08});targets.forEach((el,i)=>{el.classList.add('cinematic-reveal');el.style.setProperty('--enter-delay',`${(i%3)*65}ms`);io.observe(el)});document.documentElement.classList.add('motion-ready');setTimeout(()=>targets.forEach(el=>{if(!el.classList.contains('cinematic-visible')&&el.getBoundingClientRect().top<innerHeight)el.classList.add('cinematic-visible')}),1800)}}document.querySelectorAll('.hero-content>*').forEach((el,i)=>el.style.setProperty('--hero-order',i));})();
+<script>(()=>{const bar=document.createElement('div');bar.className='scroll-meter';bar.setAttribute('aria-hidden','true');document.body.append(bar);const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+Math.max(0,Math.min(1,max>0?scrollY/max:0))+')'};let pending=false;const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;update()})}};addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);update();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('neon-enter');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.film-card,.training-card,.audition-card,.teaser-card').forEach(e=>io.observe(e))}document.querySelectorAll('img').forEach(img=>{const fallback=()=>{if(img.dataset.fallback)return;img.dataset.fallback='1';const label=(img.alt||'R Music & Movies').replace(/[<>&"']/g,'');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g"><stop stop-color="#112b35"/><stop offset="1" stop-color="#291d48"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><path d="M0 225H180l30-55 40 110 45-170 45 230 45-115h415" fill="none" stroke="#55f5e5" stroke-width="3" opacity=".5"/><text x="400" y="390" fill="#e1e8f5" font-size="23" text-anchor="middle" font-family="sans-serif">${label}</text></svg>`)};img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback()})})();</script><script>
+(()=>{const video=document.querySelector('.hero-video'),toggle=document.querySelector('.video-toggle'),reduce=matchMedia('(prefers-reduced-motion: reduce)');let visible=true;const sync=()=>{toggle.setAttribute('aria-pressed',String(!video.muted));toggle.setAttribute('aria-label',video.muted?'Unmute video':'Mute video')};const playback=()=>{if(document.hidden||!visible)video.pause();else if(!reduce.matches)video.play().catch(()=>{})};video.addEventListener('loadedmetadata',()=>{if(video.videoWidth&&video.videoHeight)video.parentElement.style.aspectRatio=video.videoWidth+' / '+video.videoHeight});video.addEventListener('volumechange',sync);toggle.addEventListener('click',()=>{video.muted=!video.muted;if(!video.muted&&video.paused)video.play().catch(()=>{});sync()});if(reduce.matches){video.autoplay=false;video.pause()}sync();document.addEventListener('visibilitychange',playback);if('IntersectionObserver'in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;playback()},{threshold:.1}).observe(video);if(!reduce.matches){const targets=[...document.querySelectorAll('.ott-promo,.section-intro,.blog-card,.footer-left,.footer-right')];const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('cinematic-visible');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -24px 0px'});targets.forEach(el=>{el.classList.add('cinematic-reveal');io.observe(el)});document.documentElement.classList.add('motion-ready')}}document.querySelectorAll('.hero-content>*').forEach((el,i)=>el.style.setProperty('--hero-order',i));})();
 </script></body>
 </html>
